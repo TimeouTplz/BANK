@@ -86,4 +86,17 @@ public class Buffer {
         count--;
         return selected;
     }
+
+    public String getStateString() {
+        StringBuilder sb = new StringBuilder("[ ");
+        for (int i = 0; i < capacity; i++) {
+            if (slots[i] == null) {
+                sb.append("[  ---  ] ");
+            } else {
+                sb.append(String.format("[#%d(Ист%d)] ", slots[i].id, slots[i].sourceId));
+            }
+        }
+        sb.append("]");
+        return sb.toString();
+    }
 }
